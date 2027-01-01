@@ -1,0 +1,140 @@
+@import "tailwindcss";
+
+/* Design tokens: change colors here, and every section picks them up */
+:root {
+  --bg: #050806;
+  --bg-soft: #0c110f;
+  --line: #1c2420;
+  --text: #e8ece9;
+  --muted: #a6b0aa;
+  --subtle: #5e6a63;
+  --accent: #19b394;
+  --accent-warm: #e0a526;
+}
+
+/* Hide the browser scrollbar. Mouse wheel, touchpad, and keyboard still scroll. */
+html {
+  scroll-behavior: smooth;
+  scrollbar-width: none;
+}
+
+html::-webkit-scrollbar {
+  display: none;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Portrait photos (hero and about): the photo fades to fully transparent at the bottom,
+   so it melts into the page color with no line where the image ends.
+   It also fades on the sides and top. */
+img[alt^="Portrait of"] {
+  -webkit-mask-image:
+    linear-gradient(to bottom, #000 0%, #000 55%, transparent 100%),
+    linear-gradient(to right, transparent 0%, #000 12%, #000 88%, transparent 100%);
+  -webkit-mask-composite: source-in;
+  mask-image:
+    linear-gradient(to bottom, #000 0%, #000 55%, transparent 100%),
+    linear-gradient(to right, transparent 0%, #000 12%, #000 88%, transparent 100%);
+  mask-composite: intersect;
+}
+
+/* Card style used across the site.
+   On hover: the border is a softer teal, and a wide glow spreads outside the card. */
+.card-hover {
+  border: 1px solid var(--line);
+  background: var(--bg-soft);
+  border-radius: 0.75rem;
+}
+
+/* Buttons, pills, and links: no background change, only the shared hover glow */
+.card-hover,
+.glow-hover {
+  transition:
+    border-color 0.35s ease,
+    box-shadow 0.35s ease;
+}
+
+.card-hover:hover,
+.glow-hover:hover {
+  border-color: rgba(25, 179, 148, 0.4);
+  box-shadow:
+    0 0 40px 8px rgba(25, 179, 148, 0.28),
+    0 0 90px 24px rgba(25, 179, 148, 0.12);
+}
+
+/* Service cards: rounder corners, a stronger border, and a warm glow on hover */
+.service-card {
+  border: 1px solid rgba(25, 179, 148, 0.35);
+  background: var(--bg-soft);
+  border-radius: 28px;
+  transition:
+    border-color 0.35s ease,
+    box-shadow 0.35s ease;
+}
+
+.service-card:hover {
+  border-color: rgba(224, 165, 38, 0.6);
+  box-shadow: 0 0 40px 6px rgba(224, 165, 38, 0.18);
+}
+
+/* Project cards: white outline, large curve, and a teal glow on hover */
+.project-card {
+  border: 1px solid rgba(255, 255, 255, 0.55);
+  background: var(--bg-soft);
+  border-radius: 32px;
+  box-shadow: 0 -18px 40px rgba(0, 0, 0, 0.6);
+  transition:
+    border-color 0.35s ease,
+    box-shadow 0.35s ease;
+}
+
+.project-card:hover {
+  border-color: rgba(255, 255, 255, 0.9);
+  box-shadow:
+    0 -18px 40px rgba(0, 0, 0, 0.6),
+    0 0 40px 8px rgba(25, 179, 148, 0.28),
+    0 0 90px 24px rgba(25, 179, 148, 0.12);
+}
+
+/* Layers behind a project card: same curve, outline only */
+.project-layer {
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  background: var(--bg-soft);
+  border-radius: 32px;
+}
+
+/* Moving dot inside the "Scroll down" mouse icon */
+@keyframes scrollDot {
+  0%, 100% {
+    transform: translateY(0);
+    opacity: 1;
+  }
+  70% {
+    transform: translateY(10px);
+    opacity: 0.2;
+  }
+}
+
+/* Respect users who prefer less motion */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
