@@ -2,7 +2,6 @@ import { useEffect, useState } from 'react';
 import { Menu, X, ExternalLink } from 'lucide-react';
 import { siteConfig } from '../config/site';
 
-// Skills now live inside About, so they have no separate link
 const navItems = [
   { id: 'home', label: 'Home' },
   { id: 'about', label: 'About' },
@@ -101,9 +100,11 @@ export default function Navbar() {
         </ul>
 
         <div className="flex items-center gap-3">
+          {/* Opens the CV in a new tab for viewing. It does not use the download attribute. */}
           <a
             href={siteConfig.cvFile}
-            download
+            target="_blank"
+            rel="noopener noreferrer"
             className="glow-hover hidden items-center gap-2 rounded-full border border-[var(--line)] px-4 py-2 text-sm md:inline-flex"
           >
             <ExternalLink size={14} aria-hidden="true" />
@@ -146,7 +147,8 @@ export default function Navbar() {
             <li>
               <a
                 href={siteConfig.cvFile}
-                download
+                target="_blank"
+                rel="noopener noreferrer"
                 className="flex items-center gap-2 rounded-lg px-3 py-3 text-[var(--accent)] hover:bg-[var(--bg-soft)]"
               >
                 <ExternalLink size={14} aria-hidden="true" />
