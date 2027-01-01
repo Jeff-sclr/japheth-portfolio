@@ -100,11 +100,13 @@ export default function Navbar() {
         </ul>
 
         <div className="flex items-center gap-3">
-          {/* Opens the CV in a new tab for viewing. It does not use the download attribute. */}
+          {/* Scrolls to the CV viewer section on the page */}
           <a
-            href={siteConfig.cvFile}
-            target="_blank"
-            rel="noopener noreferrer"
+            href="#cv"
+            onClick={(e) => {
+              e.preventDefault();
+              goTo('cv');
+            }}
             className="glow-hover hidden items-center gap-2 rounded-full border border-[var(--line)] px-4 py-2 text-sm md:inline-flex"
           >
             <ExternalLink size={14} aria-hidden="true" />
@@ -146,9 +148,11 @@ export default function Navbar() {
             ))}
             <li>
               <a
-                href={siteConfig.cvFile}
-                target="_blank"
-                rel="noopener noreferrer"
+                href="#cv"
+                onClick={(e) => {
+                  e.preventDefault();
+                  goTo('cv');
+                }}
                 className="flex items-center gap-2 rounded-lg px-3 py-3 text-[var(--accent)] hover:bg-[var(--bg-soft)]"
               >
                 <ExternalLink size={14} aria-hidden="true" />
